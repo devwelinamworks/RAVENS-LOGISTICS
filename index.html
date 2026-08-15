@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravens Logistics — Intercity Tickets & Distance Delivery</title>
+<meta name="description" content="Book intercity bus tickets and send parcels across Ghana with Ravens Logistics — real-time fares, live tracking, one platform.">
+<link rel="icon" href="assets/images/RAVENS.jpg" type="image/jpeg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ========== AUTH MODAL ========== -->
+<div id="auth-modal" class="auth-modal">
+  <div class="auth-container">
+    <div class="auth-header">
+      <h2>Ravens Logistics</h2>
+      <p>Travel & Delivery Platform</p>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login-form" class="auth-form active">
+      <h3>Login</h3>
+      <div class="form-group">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" name="email" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" name="password" required placeholder="Enter password">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">Login</button>
+      <p class="form-switch">Don't have an account? <a href="#" onclick="switchForm('register')">Register here</a></p>
+    </form>
+
+    <!-- Register Form -->
+    <form id="register-form" class="auth-form">
+      <h3>Create Account</h3>
+      <div class="form-group">
+        <label for="register-name">Full Name</label>
+        <input type="text" id="register-name" name="name" required placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label for="register-email">Email Address</label>
+        <input type="email" id="register-email" name="email" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label for="register-password">Password</label>
+        <input type="password" id="register-password" name="password" required placeholder="Create password">
+      </div>
+      <div class="form-group">
+        <label for="register-confirm">Confirm Password</label>
+        <input type="password" id="register-confirm" name="confirm" required placeholder="Confirm password">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">Register</button>
+      <p class="form-switch">Already have an account? <a href="#" onclick="switchForm('login')">Login here</a></p>
+    </form>
+  </div>
+</div>
+
+<div id="main-content" class="main-content hidden">
+
+<header class="site-header">
+  <nav class="nav-bar" aria-label="Primary">
+    <a href="index.html" class="brand">
+      <img src="assets/images/RAVENS.jpg" alt="" width="36" height="36">
+      <span>Ravens Logistics<span class="tagline">Travel &amp; Delivery</span></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="discover.html">Explore</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="booking.html">Book a Ticket</a></li>
+      <li><a href="delivery.html">Send a Parcel</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle dark mode">☾</button>
+      <a href="booking.html" class="btn btn-primary btn-sm">Book now</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">Accra · Kumasi · Tamale · Takoradi &amp; beyond</span>
+        <h1>One platform for <em>every seat</em><br>and <em>every parcel</em>.</h1>
+        <p class="lead">Ravens Logistics connects Ghana's intercity routes with real-time ticket booking and distance-based parcel delivery — book a seat, send a package, track it all from one dashboard.</p>
+        <div class="hero-ctas">
+          <a href="booking.html" class="btn btn-primary">Book a ticket</a>
+          <a href="delivery.html" class="btn btn-outline">Send a parcel</a>
+        </div>
+      </div>
+
+      <div class="route-map" aria-hidden="false" role="img" aria-label="Animated diagram of a bus route travelling from Accra to Bolgatanga">
+        <svg class="route-line-svg" viewBox="0 0 670 130" xmlns="http://www.w3.org/2000/svg">
+          <path class="route-line-path" d="M10,60 C120,10 220,110 340,60 S 560,10 660,60"></path>
+          <path class="route-progress-path" d="M10,60 C120,10 220,110 340,60 S 560,10 660,60"></path>
+
+          <circle cx="10" cy="60" r="5" fill="#E8A33D"></circle>
+          <text x="0" y="82" class="route-stop-label">ACCRA</text>
+
+          <circle cx="230" cy="93" r="4" fill="#F7F1E4"></circle>
+          <text x="205" y="112" class="route-stop-label">KUMASI</text>
+
+          <circle cx="450" cy="30" r="4" fill="#F7F1E4"></circle>
+          <text x="425" y="20" class="route-stop-label">TAMALE</text>
+
+          <circle cx="660" cy="60" r="5" fill="#E8A33D"></circle>
+          <text x="615" y="82" class="route-stop-label">BOLGA</text>
+
+          <g id="route-vehicle">
+            <rect x="-9" y="-6" width="18" height="10" rx="2.5" fill="#B23A2E"></rect>
+            <circle cx="-5" cy="5" r="2" fill="#101A2E"></circle>
+            <circle cx="5" cy="5" r="2" fill="#101A2E"></circle>
+          </g>
+        </svg>
+        <div class="text-center" style="margin-top:8px;">
+          <button id="route-replay" class="btn btn-ghost btn-sm" type="button" style="color:var(--paper);">↻ Replay route</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What we move</span>
+        <h2>Two services, one seamless booking flow</h2>
+        <p>Whether it's you travelling or a package that needs to, Ravens Logistics gets it there on schedule.</p>
+      </div>
+
+      <div class="cards-grid two-col">
+        <article class="ticket">
+          <div class="ticket-main">
+            <img src="assets/images/mini Bus.jpg" alt="Illustration of a Ravens Logistics intercity minibus" width="140" style="margin-bottom:14px;">
+            <h3>Intercity ticketing</h3>
+            <p>Compare departure times, pick your seat class, and pay for one or several passengers in a single booking.</p>
+            <a href="booking.html" class="btn btn-clay btn-sm">Book a ticket</a>
+          </div>
+          <div class="ticket-stub">BOARDING PASS</div>
+        </article>
+
+        <article class="ticket">
+          <div class="ticket-main">
+            <img src="assets/images/mini Bus.jpg" alt="Illustration of a Ravens Logistics delivery truck" width="140" style="margin-bottom:14px;">
+            <h3>Distance delivery</h3>
+            <p>Get an instant cost estimate based on distance, weight and package type, then track your parcel to the door.</p>
+            <a href="delivery.html" class="btn btn-clay btn-sm">Send a parcel</a>
+          </div>
+          <div class="ticket-stub">WAYBILL</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>From station to street, in four steps</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h4>Choose your route</h4>
+          <p>Pick departure and destination hubs, or a delivery distance band.</p>
+        </div>
+        <div class="step">
+          <h4>See your price instantly</h4>
+          <p>Live fare and cost calculators update as you adjust seat class, weight or speed.</p>
+        </div>
+        <div class="step">
+          <h4>Confirm your booking</h4>
+          <p>Get a ticket reference or tracking code the moment you submit the form.</p>
+        </div>
+        <div class="step">
+          <h4>Travel or track</h4>
+          <p>Board with your reference, or follow your parcel until it's delivered.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="section section-night">
+    <div class="container">
+      <div class="stats">
+        <div>
+          <div class="stat-num" data-target="48">0</div>
+          <div class="stat-label">Routes covered</div>
+        </div>
+        <div>
+          <div class="stat-num" data-target="12500" data-suffix="+">0</div>
+          <div class="stat-label">Tickets booked / mo</div>
+        </div>
+        <div>
+          <div class="stat-num" data-target="9800" data-suffix="+">0</div>
+          <div class="stat-label">Parcels delivered / mo</div>
+        </div>
+        <div>
+          <div class="stat-num" data-target="97" data-suffix="%">0</div>
+          <div class="stat-label">On-time rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Riders &amp; senders</span>
+        <h2>Trusted across the regions</h2>
+      </div>
+      <div class="testimonial-carousel">
+        <div class="testimonial-slide is-active">
+          <p class="testimonial-quote">"I booked my Accra to Tamale ticket in under a minute and picked VIP without any hassle."</p>
+          <p class="testimonial-author">— Efua A., frequent traveller</p>
+        </div>
+        <div class="testimonial-slide">
+          <p class="testimonial-quote">"The delivery cost calculator told me exactly what I'd pay before I even filled the form. No surprises."</p>
+          <p class="testimonial-author">— Kwabena O., small business owner</p>
+        </div>
+        <div class="testimonial-slide">
+          <p class="testimonial-quote">"Tracking my parcel felt as easy as tracking a bus. Got a code and a delivery window right away."</p>
+          <p class="testimonial-author">— Naa D., online seller</p>
+        </div>
+        <div class="carousel-controls">
+          <button class="btn-ghost carousel-prev" aria-label="Previous testimonial">←</button>
+          <button class="carousel-dot is-active" aria-label="Testimonial 1"></button>
+          <button class="carousel-dot" aria-label="Testimonial 2"></button>
+          <button class="carousel-dot" aria-label="Testimonial 3"></button>
+          <button class="btn-ghost carousel-next" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUDIO — boarding announcement ============ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">At the station</span>
+        <h2>Hear the boarding chime</h2>
+        <p>This is the same two-tone chime played at Ravens Logistics terminals right before boarding calls.</p>
+      </div>
+      <div class="audio-block">
+        <button id="chime-play" class="btn btn-primary btn-sm" type="button">▶ Play chime</button>
+        <audio id="boarding-chime" src="assets/audio/boarding-chime.wav" preload="none">
+          Your browser does not support the audio element. You can still
+          <a href="assets/audio/boarding-chime.wav">download the boarding chime</a>.
+        </audio>
+        <p style="margin:0; font-size:0.85rem;">A short bell sequence, recorded for our terminal announcement system.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="section">
+    <div class="container text-center">
+      <h2>Get fare drops in your inbox</h2>
+      <p>Monthly route updates and seasonal discount codes — no spam.</p>
+      <form id="newsletter-form" class="form-field" style="max-width:420px;margin:0 auto;">
+        <div style="display:flex; gap:10px;">
+          <label for="newsletter-email" class="visually-hidden">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="you@example.com" required>
+          <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+        </div>
+        <span class="field-error" role="status"></span>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ CHATBOX SECTION ============ -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Ask us anything</span>
+        <h2>Real-time Bus Information</h2>
+        <p>Get instant answers about fares, destinations, and arrival times.</p>
+      </div>
+
+      <div class="chatbox-wrapper">
+        <div class="chatbox">
+          <div class="chat-messages" id="chat-messages">
+            <div class="message bot-message">
+              <p>👋 Hello! I'm your Ravens Logistics assistant. Ask me about fares, destinations, and bus arrival times.</p>
+            </div>
+          </div>
+          
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Ask about fares, destinations, or bus times..." autocomplete="off">
+            <button class="chat-send-btn" onclick="sendChatMessage()">Send</button>
+          </div>
+        </div>
+
+        <div class="route-info">
+          <h3>Popular Routes</h3>
+          <div class="route-cards">
+            <div class="route-card" onclick="askAboutRoute('Accra to Kumasi')">
+              <div class="route-from">Accra</div>
+              <div class="route-arrow">→</div>
+              <div class="route-to">Kumasi</div>
+              <div class="route-fare">GHS 45</div>
+              <div class="route-time">3.5 hrs</div>
+            </div>
+            <div class="route-card" onclick="askAboutRoute('Accra to Tamale')">
+              <div class="route-from">Accra</div>
+              <div class="route-arrow">→</div>
+              <div class="route-to">Tamale</div>
+              <div class="route-fare">GHS 78</div>
+              <div class="route-time">6.5 hrs</div>
+            </div>
+            <div class="route-card" onclick="askAboutRoute('Kumasi to Takoradi')">
+              <div class="route-from">Kumasi</div>
+              <div class="route-arrow">→</div>
+              <div class="route-to">Takoradi</div>
+              <div class="route-fare">GHS 35</div>
+              <div class="route-time">2.5 hrs</div>
+            </div>
+            <div class="route-card" onclick="askAboutRoute('Tamale to Bolgatanga')">
+              <div class="route-from">Tamale</div>
+              <div class="route-arrow">→</div>
+              <div class="route-to">Bolgatanga</div>
+              <div class="route-fare">GHS 28</div>
+              <div class="route-time">2 hrs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom:12px;">
+          <img src="assets/images/RAVENS.jpg" alt="" width="30" height="30">
+          <span>Ravens Logistics</span>
+        </a>
+        <p style="font-size:0.88rem;">Intercity ticketing and distance delivery for Ghana, built on one reliable route network.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="booking.html">Book a ticket</a></li>
+          <li><a href="delivery.html">Send a parcel</a></li>
+          <li><a href="discover.html">Explore cities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Terminals</h4>
+        <ul>
+          <li>Accra Central Station</li>
+          <li>Kumasi Adum Terminal</li>
+          <li>Tamale Main Depot</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <span>© 2026 Ravens Logistics. Capstone project — for educational purposes.</span>
+          <span>Developed By RAVENS &amp; TECHNOLOGIES.</span>
+        </div>
+        <button id="logout-btn" class="btn btn-clay btn-sm" onclick="handleLogout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div> <!-- Close main-content -->
+
+<script src="js/script.js"></script>
+<script>
+  // Auth Modal Handler
+  function switchForm(formType) {
+    event.preventDefault();
+    document.getElementById('login-form').classList.toggle('active', formType === 'login');
+    document.getElementById('register-form').classList.toggle('active', formType === 'register');
+  }
+
+  // Check if user is already logged in
+  window.addEventListener('DOMContentLoaded', function() {
+    const authModal = document.getElementById('auth-modal');
+    const mainContent = document.getElementById('main-content');
+    const user = localStorage.getItem('ravens-user');
+    
+    if (user) {
+      authModal.style.display = 'none';
+      mainContent.classList.remove('hidden');
+    } else {
+      authModal.style.display = 'flex';
+      mainContent.classList.add('hidden');
+    }
+  });
+
+  // Handle Login
+  document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    
+    if (email && password) {
+      localStorage.setItem('ravens-user', JSON.stringify({ email, name: 'User' }));
+      document.getElementById('auth-modal').style.display = 'none';
+      document.getElementById('main-content').classList.remove('hidden');
+      this.reset();
+    }
+  });
+
+  // Handle Register
+  document.getElementById('register-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('register-name').value;
+    const email = document.getElementById('register-email').value;
+    const password = document.getElementById('register-password').value;
+    const confirm = document.getElementById('register-confirm').value;
+    
+    if (password !== confirm) {
+      alert('Passwords do not match!');
+      return;
+    }
+    
+    if (name && email && password) {
+      localStorage.setItem('ravens-user', JSON.stringify({ email, name }));
+      document.getElementById('auth-modal').style.display = 'none';
+      document.getElementById('main-content').classList.remove('hidden');
+      this.reset();
+    }
+  });
+
+  // Handle Logout
+  function handleLogout() {
+    localStorage.removeItem('ravens-user');
+    document.getElementById('auth-modal').style.display = 'flex';
+    document.getElementById('main-content').classList.add('hidden');
+    
+    // Reset forms
+    document.getElementById('login-form').reset();
+    document.getElementById('register-form').reset();
+    document.getElementById('login-form').classList.add('active');
+    document.getElementById('register-form').classList.remove('active');
+    
+    // Scroll to top
+    window.scrollTo(0, 0);
+  }
+
+  // Chatbox Data
+  const routesData = {
+    'Accra to Kumasi': { fare: 'GHS 45', time: '3.5 hours', buses: '6am, 9am, 12pm, 3pm, 6pm, 9pm' },
+    'Accra to Tamale': { fare: 'GHS 78', time: '6.5 hours', buses: '7am, 12pm, 5pm' },
+    'Kumasi to Takoradi': { fare: 'GHS 35', time: '2.5 hours', buses: '8am, 11am, 2pm, 5pm, 8pm' },
+    'Tamale to Bolgatanga': { fare: 'GHS 28', time: '2 hours', buses: '6am, 9am, 1pm, 4pm' }
+  };
+
+  // Send Chat Message
+  function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    const messagesDiv = document.getElementById('chat-messages');
+    
+    // Add user message
+    const userMessageDiv = document.createElement('div');
+    userMessageDiv.className = 'message user-message';
+    userMessageDiv.innerHTML = `<p>${message}</p>`;
+    messagesDiv.appendChild(userMessageDiv);
+    
+    input.value = '';
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    
+    // Generate bot response
+    setTimeout(() => {
+      let response = '';
+      const lowerMsg = message.toLowerCase();
+      
+      if (lowerMsg.includes('fare') || lowerMsg.includes('price') || lowerMsg.includes('cost')) {
+        response = '💰 Our fares vary by route. Popular routes: Accra-Kumasi (GHS 45), Accra-Tamale (GHS 78), Kumasi-Takoradi (GHS 35). Want specific route information?';
+      } else if (lowerMsg.includes('time') || lowerMsg.includes('how long') || lowerMsg.includes('duration')) {
+        response = '⏱️ Journey times depend on the route. Shortest is 2 hours (Tamale-Bolgatanga), longest is 6.5 hours (Accra-Tamale). Which route interests you?';
+      } else if (lowerMsg.includes('when') || lowerMsg.includes('departure') || lowerMsg.includes('schedule') || lowerMsg.includes('bus')) {
+        response = '🚌 Buses depart throughout the day! We have multiple departures for each route. Ask about a specific route like "Accra to Kumasi" to see exact timings.';
+      } else if (lowerMsg.includes('destination') || lowerMsg.includes('where')) {
+        response = '📍 We operate routes to major cities: Accra, Kumasi, Tamale, Takoradi, Bolgatanga, and more. Which destination are you interested in?';
+      } else if (lowerMsg.includes('hello') || lowerMsg.includes('hi')) {
+        response = '👋 Hello! Welcome to Ravens Logistics. How can I help? You can ask about fares, travel times, departure schedules, and destinations.';
+      } else {
+        response = '📱 I can help with fares, travel times, bus schedules, and destinations. Try asking: "What\'s the fare to Kumasi?" or "When do buses leave?"';
+      }
+      
+      const botMessageDiv = document.createElement('div');
+      botMessageDiv.className = 'message bot-message';
+      botMessageDiv.innerHTML = `<p>${response}</p>`;
+      messagesDiv.appendChild(botMessageDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }, 500);
+  }
+
+  // Ask About Route
+  function askAboutRoute(route) {
+    const data = routesData[route];
+    if (!data) return;
+    
+    const input = document.getElementById('chat-input');
+    input.value = `Tell me about ${route}`;
+    
+    const messagesDiv = document.getElementById('chat-messages');
+    
+    // Add user message
+    const userMessageDiv = document.createElement('div');
+    userMessageDiv.className = 'message user-message';
+    userMessageDiv.innerHTML = `<p>Tell me about ${route}</p>`;
+    messagesDiv.appendChild(userMessageDiv);
+    
+    // Add bot response
+    setTimeout(() => {
+      const response = `🚌 <strong>${route}</strong><br>
+      💰 Fare: ${data.fare}<br>
+      ⏱️ Duration: ${data.time}<br>
+      🕐 Departures: ${data.buses}`;
+      
+      const botMessageDiv = document.createElement('div');
+      botMessageDiv.className = 'message bot-message';
+      botMessageDiv.innerHTML = `<p>${response}</p>`;
+      messagesDiv.appendChild(botMessageDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }, 500);
+  }
+
+  // Enter key to send message
+  document.getElementById('chat-input').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      sendChatMessage();
+    }
+  });
+</script>
+</body>
+</html>
